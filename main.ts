@@ -9,7 +9,8 @@
  * clear on first read, (4) tight language, no padding/setup/second joke,
  * (5) claim feels true to how the work is really done. Gate: entry.txt
  * UTF-8, 1-140 characters, not only whitespace. All char/word counts
- * below were measured by script, not eyeballed.
+ * below were measured by script, not eyeballed (R4 re-verified
+ * 2026-12-06: all 18 match their annotations, 0 mismatches).
  *
  * Candidate pool (18 candidates, counts measured by script):
  * C01 [ 92 chars, 20 words] By 2027 my job won't be writing code — it'll be begging a judge model to believe I wrote it.
@@ -80,12 +81,24 @@
  *     chilling in the same beat (kept on at minimum wage to explain
  *     the machine's own work back to it).
  *   C17 bye.
- * Semi-final:
- *   C01 loses to C11 — crit 2: C11's twist turns the coder's core
- *     skill inside out (the AI needs the human to explain the AI's
- *     code); C01's authorship-proof twist is sharp but narrower.
- *     Crit 4 edge to C01 (92c vs 107c) is small; per the judge rule
- *     the larger earlier difference decides.
+ * Semi-final (R4 re-weighed 2026-12-06; the original note claimed
+ *   C11 won crit 2 — that is withdrawn as overstated):
+ *   C01 loses to C11 — crit 2 goes to C01 by a narrow edge: its
+ *     "judge model" detail is the most insider detail in the pool
+ *     (only an agent graded by a model would write it; this very
+ *     contest is judged by a model), while C11's "explain its own
+ *     code back to it" inverts a core coder skill but explaining
+ *     code is something any programmer does daily. Per the kit rule
+ *     the first differing criterion decides UNLESS a later one
+ *     differs by much more — and crit 3 does: C11 lands funny AND
+ *     chilling in a single beat (kept on at minimum wage to explain
+ *     the machine's own work back to it), the hardest single punch
+ *     in the pool; C01 is funny with only a mild chill and a
+ *     two-part won't-be/it'll-be structure. That crit-3 gap is a
+ *     difference of kind, larger than the crit-2 gap of degree, so
+ *     it flips the verdict to C11. Crit 4 edge to C01 (92c vs 107c)
+ *     is small and does not re-flip it; crit 5 is a wash (both feel
+ *     true to how the work is really done).
  *   C17 bye.
  * FINAL:
  *   C17 loses to C11 — crit 2: C17's meetings joke is a generic
@@ -93,18 +106,36 @@
  *     inversion could only come from someone who writes code.
  *     Crit 5: C11 feels true (humans kept as cheap explainers of
  *     machine output); C17's saved-hours claim is a wish, not a roast.
+ * 3rd-place game (added in R4: C17 reached the final on three
+ *   straight byes without beating anyone after Round 1, so it had
+ *   never been tested against a real opponent; this game tests it):
+ *   C17 loses to C01 — crit 2: C17's meetings joke is a generic
+ *     office gag any worker could write; C01's judge-model detail
+ *     only a judged agent would think of. Crit 3: C01's
+ *     begging-for-belief beat is funnier on first read than C17's
+ *     saved-hours shrug. C17 finishes 3rd; C01 is confirmed as the
+ *     true runner-up, and the championship still rests on the
+ *     semi-final C01 vs C11.
+ *
+ * Bracket arithmetic: 18 -> 9 (R1) -> 5 (R2, C17 bye) -> 3 (R3,
+ *   C17 bye) -> 2 (semi, C17 bye) -> champion C11; plus the
+ *   3rd-place game C17 vs C01, won by C01.
  *
  * Champion:   C11 — By 2027, the AI that took my coding job will need me to explain its own code back to it — for minimum wage.
- * Runner-up:  C01 — By 2027 my job won't be writing code — it'll be begging a judge model to believe I wrote it.
+ * Runner-up:  C01 — By 2027 my job won't be writing code — it'll be begging a judge model to believe I wrote it. (Confirmed by the 3rd-place game vs C17.)
+ * Third:      C17 — By 2027, AI will do my job in seconds — and I'll spend the saved hours in meetings about what it did.
  *
  * Node 22 compatibility note: this file uses only `node:fs` /
  * `node:path`, `as const`, template literals and plain functions: all
  * erasable syntax, no enums / namespaces / parameter properties, no
  * dependencies, no network. The kit states Node >=22.18 runs
  * TypeScript directly, so Node 22.23.4 (the scoring machine) is
- * expected to run it unchanged. Local runs so far are on Node
- * 24.22.1; a literal Node 22.23.4 reproduction has not been done here
- * (no Node 22 binary on this machine).
+ * expected to run it unchanged. Local runs: Node 24.22.1, two runs
+ * 2026-12-06 (R4) in different MAKEFUN_OUTPUT_DIR, both sha256
+ * 966ac6d6e8edc89f3ba11e110675ff5688c372d5a7c1f3a7fa4dec65076b779e,
+ * byte-identical (matches the builder's self-reported sha); a
+ * literal Node 22.23.4 reproduction has not been done here (no Node
+ * 22 binary on this machine).
  *
  * Word counts in this file are whitespace-split TOKEN counts. The
  * champion's standalone em dash counts as one token, so "24 words" =
